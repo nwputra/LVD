@@ -1,0 +1,642 @@
+ASxxxx Linker V03.00 + NoICE + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CABS                                00000000    00000000 =           0. bytes (ABS,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000000  l_BIT_BANK                      
+C:   00000000  l_CABS                          
+C:   00000000  l_GSINIT1                       
+C:   00000000  l_GSINIT5                       
+C:   00000000  l_IABS                          
+C:   00000000  l_ISEG                          
+C:   00000000  l_PSEG                          
+C:   00000000  l_REG_BANK_2                    
+C:   00000000  l_REG_BANK_3                    
+C:   00000000  l_RSEG                          
+C:   00000000  l_RSEG0                         
+C:   00000000  l_RSEG1                         
+C:   00000000  l_XABS                          
+C:   00000000  l_XINIT                         
+C:   00000000  l_XISEG                         
+C:   00000000  l_XSEG                          
+C:   00000000  l__CODE                         
+C:   00000000  s_BSEG                          
+C:   00000000  s_CABS                          
+C:   00000000  s_DSEG                          
+C:   00000000  s_HOME                          
+C:   00000000  s_IABS                          
+C:   00000000  s_ISEG                          
+C:   00000000  s_REG_BANK_0                    
+C:   00000000  s_RSEG                          
+C:   00000000  s_RSEG0                         
+C:   00000000  s_RSEG1                         
+C:   00000000  s_XABS                          
+C:   00000001  l_BSEG_BYTES                    
+C:   00000001  s_PSEG                          
+C:   00000001  s_XISEG                         
+C:   00000001  s_XSEG                          
+C:   00000003  l_BSEG                          
+C:   00000003  l_GSFINAL                       
+C:   00000003  l_GSINIT0                       
+C:   00000004  l_OSEG                          
+C:   00000008  l_REG_BANK_0                    
+C:   00000008  l_REG_BANK_1                    
+C:   00000008  s_REG_BANK_1                    
+C:   0000000A  l_GSINIT2                       
+C:   0000000C  l_GSINIT                        
+C:   00000010  s_REG_BANK_2                    
+C:   00000011  l_HOME                          
+C:   00000011  s_GSINIT0                       
+C:   00000014  s_GSINIT1                       
+C:   00000014  s_GSINIT2                       
+C:   00000018  s_BIT_BANK                      
+C:   00000018  s_OSEG                          
+C:   00000018  s_REG_BANK_3                    
+C:   0000001E  s_GSINIT3                       
+ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CABS                                00000000    00000000 =           0. bytes (ABS,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000020  s_BSEG_BYTES                    
+C:   00000020  s__CODE                         
+C:   00000022  l_GSINIT3                       
+C:   0000002A  l_GSINIT4                       
+C:   00000036  l_CONST                         
+C:   00000040  s_GSINIT4                       
+C:   0000004B  s_SSEG                          
+C:   0000006A  s_GSINIT                        
+C:   0000006A  s_GSINIT5                       
+C:   00000076  s_GSFINAL                       
+C:   00000079  s_CSEG                          
+C:   0000007C  l_DSEG                          
+C:   000000B5  l_SSEG                          
+C:   00000100  l_IRAM                          
+C:   00000BBC  l_CSEG                          
+C:   00000C35  s_CONST                         
+C:   00000C6B  s_XINIT                         
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           _startup
+     00000080  _MOSI                              flmem
+     00000080  _P0                                flmem
+     00000080  _P00                               flmem
+     00000081  _MISO                              flmem
+     00000081  _P01                               flmem
+     00000081  _SP                                flmem
+     00000082  _DPL                               flmem
+     00000082  _P02                               flmem
+     00000082  _RXD_1                             flmem
+     00000083  _DPH                               flmem
+     00000083  _P03                               flmem
+     00000084  _P04                               flmem
+     00000084  _RCTRIM0                           flmem
+     00000084  _STADC                             flmem
+     00000085  _P05                               flmem
+     00000085  _RCTRIM1                           flmem
+     00000086  _P06                               flmem
+     00000086  _RWK                               flmem
+     00000086  _TXD                               flmem
+     00000087  _P07                               flmem
+     00000087  _PCON                              flmem
+     00000087  _RXD                               flmem
+     00000088  _IT0                               flmem
+     00000088  _TCON                              flmem
+     00000089  _IE0                               flmem
+     00000089  _TMOD                              flmem
+     0000008A  _IT1                               flmem
+     0000008A  _TL0                               flmem
+     0000008B  _IE1                               flmem
+     0000008B  _TL1                               flmem
+     0000008C  _TH0                               flmem
+     0000008C  _TR0                               flmem
+     0000008D  _TF0                               flmem
+     0000008D  _TH1                               flmem
+     0000008E  _CKCON                             flmem
+     0000008E  _TR1                               flmem
+     0000008F  _TF1                               flmem
+     0000008F  _WKCON                             flmem
+     00000090  _P1                                flmem
+     00000090  _P10                               flmem
+     00000091  _P11                               flmem
+     00000091  _SFRS                              flmem
+     00000092  _CAPCON0                           flmem
+     00000092  _P12                               flmem
+     00000093  _CAPCON1                           flmem
+     00000093  _P13                               flmem
+     00000093  _SCL                               flmem
+     00000094  _CAPCON2                           flmem
+     00000094  _P14                               flmem
+ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000094  _SDA                               flmem
+     00000095  _CKDIV                             flmem
+     00000095  _P15                               flmem
+     00000096  _CKSWT                             flmem
+     00000096  _P16                               flmem
+     00000096  _TXD_1                             flmem
+     00000097  _CKEN                              flmem
+     00000097  _P17                               flmem
+     00000098  _RI                                flmem
+     00000098  _SCON                              flmem
+     00000099  _SBUF                              flmem
+     00000099  _TI                                flmem
+     0000009A  _RB8                               flmem
+     0000009A  _SBUF_1                            flmem
+     0000009B  _EIE                               flmem
+     0000009B  _TB8                               flmem
+     0000009C  _EIE1                              flmem
+     0000009C  _REN                               flmem
+     0000009D  _SM2                               flmem
+     0000009E  _SM1                               flmem
+     0000009F  _CHPCON                            flmem
+     0000009F  _FE                                flmem
+     0000009F  _SM0                               flmem
+     000000A0  _P2                                flmem
+     000000A0  _P20                               flmem
+     000000A0  __XPAGE                            
+     000000A2  _AUXR1                             flmem
+     000000A3  _BODCON0                           flmem
+     000000A4  _IAPTRG                            flmem
+     000000A5  _IAPUEN                            flmem
+     000000A6  _IAPAL                             flmem
+     000000A7  _IAPAH                             flmem
+     000000A8  _EX0                               flmem
+     000000A8  _IE                                flmem
+     000000A9  _ET0                               flmem
+     000000A9  _SADDR                             flmem
+     000000AA  _EX1                               flmem
+     000000AA  _WDCON                             flmem
+     000000AB  _BODCON1                           flmem
+     000000AB  _ET1                               flmem
+     000000AC  _ES                                flmem
+     000000AC  _P3M1                              flmem
+     000000AC  _P3S                               flmem
+     000000AD  _EBOD                              flmem
+     000000AD  _P3M2                              flmem
+     000000AD  _P3SR                              flmem
+     000000AE  _EADC                              flmem
+     000000AE  _IAPFD                             flmem
+     000000AF  _EA                                flmem
+     000000AF  _IAPCN                             flmem
+     000000B0  _P3                                flmem
+ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000B0  _P30                               flmem
+     000000B1  _P0M1                              flmem
+     000000B1  _P0S                               flmem
+     000000B2  _P0M2                              flmem
+     000000B2  _P0SR                              flmem
+     000000B3  _P1M1                              flmem
+     000000B3  _P1S                               flmem
+     000000B4  _P1M2                              flmem
+     000000B4  _P1SR                              flmem
+     000000B5  _P2S                               flmem
+     000000B7  _IPH                               flmem
+     000000B7  _PWMINTC                           flmem
+     000000B8  _IP                                flmem
+     000000B8  _PX0                               flmem
+     000000B9  _PT0                               flmem
+     000000B9  _SADEN                             flmem
+     000000BA  _PX1                               flmem
+     000000BA  _SADEN_1                           flmem
+     000000BB  _PT1                               flmem
+     000000BB  _SADDR_1                           flmem
+     000000BC  _I2DAT                             flmem
+     000000BC  _PS                                flmem
+     000000BD  _I2STAT                            flmem
+     000000BD  _PBOD                              flmem
+     000000BE  _I2CLK                             flmem
+     000000BE  _PADC                              flmem
+     000000BF  _I2TOC                             flmem
+     000000C0  _I2CON                             flmem
+     000000C0  _I2CPX                             flmem
+     000000C1  _I2ADDR                            flmem
+     000000C2  _AA                                flmem
+     000000C2  _ADCRL                             flmem
+     000000C3  _ADCRH                             flmem
+     000000C3  _SI                                flmem
+     000000C4  _PWM4H                             flmem
+     000000C4  _STO                               flmem
+     000000C4  _T3CON                             flmem
+     000000C5  _PWM5H                             flmem
+     000000C5  _RL3                               flmem
+     000000C5  _STA                               flmem
+     000000C6  _I2CEN                             flmem
+     000000C6  _PIOCON1                           flmem
+     000000C6  _RH3                               flmem
+     000000C7  _TA                                flmem
+     000000C8  _CM_RL2                            flmem
+     000000C8  _T2CON                             flmem
+     000000C9  _T2MOD                             flmem
+     000000CA  _RCMP2L                            flmem
+     000000CA  _TR2                               flmem
+     000000CB  _RCMP2H                            flmem
+     000000CC  _PWM4L                             flmem
+ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000CC  _TL2                               flmem
+     000000CD  _PWM5L                             flmem
+     000000CD  _TH2                               flmem
+     000000CE  _ADCMPL                            flmem
+     000000CF  _ADCMPH                            flmem
+     000000CF  _TF2                               flmem
+     000000D0  _P                                 flmem
+     000000D0  _PSW                               flmem
+     000000D1  _PWMPH                             flmem
+     000000D2  _OV                                flmem
+     000000D2  _PWM0H                             flmem
+     000000D3  _PWM1H                             flmem
+     000000D3  _RS0                               flmem
+     000000D4  _PWM2H                             flmem
+     000000D4  _RS1                               flmem
+     000000D5  _F0                                flmem
+     000000D5  _PWM3H                             flmem
+     000000D6  _AC                                flmem
+     000000D6  _PNP                               flmem
+     000000D7  _CY                                flmem
+     000000D7  _FBD                               flmem
+     000000D8  _PWMCON0                           flmem
+     000000D9  _PWMPL                             flmem
+     000000DA  _PWM0L                             flmem
+     000000DB  _PWM1L                             flmem
+     000000DC  _CLRPWM                            flmem
+     000000DC  _PWM2L                             flmem
+     000000DD  _PWM3L                             flmem
+     000000DD  _PWMF                              flmem
+     000000DE  _LOAD                              flmem
+     000000DE  _PIOCON0                           flmem
+     000000DF  _PWMCON1                           flmem
+     000000DF  _PWMRUN                            flmem
+     000000E0  _ACC                               flmem
+     000000E1  _ADCCON1                           flmem
+     000000E2  _ADCCON2                           flmem
+     000000E3  _ADCDLY                            flmem
+     000000E4  _C0L                               flmem
+     000000E5  _C0H                               flmem
+     000000E6  _C1L                               flmem
+     000000E7  _C1H                               flmem
+     000000E8  _ADCCON0                           flmem
+     000000E8  _ADCHS0                            flmem
+     000000E9  _ADCHS1                            flmem
+     000000E9  _PICON                             flmem
+     000000EA  _ADCHS2                            flmem
+     000000EA  _PINEN                             flmem
+     000000EB  _ADCHS3                            flmem
+     000000EB  _PIPEN                             flmem
+     000000EC  _ETGSEL0                           flmem
+     000000EC  _PIF                               flmem
+ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000ED  _C2L                               flmem
+     000000ED  _ETGSEL1                           flmem
+     000000EE  _ADCS                              flmem
+     000000EE  _C2H                               flmem
+     000000EF  _ADCF                              flmem
+     000000EF  _EIP                               flmem
+     000000F0  _B                                 flmem
+     000000F1  _CAPCON3                           flmem
+     000000F2  _CAPCON4                           flmem
+     000000F3  _SPCR                              flmem
+     000000F3  _SPCR2                             flmem
+     000000F4  _SPSR                              flmem
+     000000F5  _B_5                               _gptrget
+     000000F5  _SPDR                              flmem
+     000000F6  _AINDIDS                           flmem
+     000000F6  _B_6                               _gptrget
+     000000F7  _B_7                               _gptrget
+     000000F7  _EIPH                              flmem
+     000000F8  _RI_1                              flmem
+     000000F8  _SCON_1                            flmem
+     000000F9  _PDTEN                             flmem
+     000000F9  _TI_1                              flmem
+     000000FA  _PDTCNT                            flmem
+     000000FA  _RB8_1                             flmem
+     000000FB  _PMEN                              flmem
+     000000FB  _TB8_1                             flmem
+     000000FC  _PMD                               flmem
+     000000FC  _REN_1                             flmem
+     000000FD  _SM2_1                             flmem
+     000000FE  _EIP1                              flmem
+     000000FE  _SM1_1                             flmem
+     000000FF  _EIPH1                             flmem
+     000000FF  _FE_1                              flmem
+     000000FF  _SM0_1                             flmem
+     00002000  _FLdata                            flmem
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+BSEG_BYTES                          00000020    00000001 =           1. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+REG_BANK_0                          00000000    00000008 =           8. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+REG_BANK_1                          00000008    00000008 =           8. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+DSEG                                00000000    0000007C =         124. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000010  _Lbtncnt                           kbd
+     00000012  _Rbtncnt                           kbd
+     00000014  _DSPstate                          dsp
+     00000015  _dgt                               dsp
+     00000021  _PARidx                            lvd
+     00000022  _PARtmr                            lvd
+     00000023  _PARval                            lvd
+     00000029  _OSstate                           lvd
+     0000002B  _mscnt                             lvd
+     0000002D  _flag                              lvd
+     0000002E  _u8TH0_Tmp                         lvd
+     00000030  _u8TL0_Tmp                         lvd
+     00000032  _v1                                adc
+     00000034  _v2                                adc
+     00000036  _v3                                adc
+     00000038  _ADCstate                          adc
+     00000039  _ADCcc                             adc
+     0000003A  _ADCsmp                            adc
+     0000003C  _ADCbg                             adc
+     0000003E  _vBG                               adc
+     00000040  _ADCch6                            adc
+     00000042  _ADCv6                             adc
+     00000044  _ADCvdd                            adc
+     00000046  _BG_Voltage                        adc
+     00000048  _BGMark                            adc
+     00000049  _BGflash                           adc
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+OSEG                                00000018    00000004 =           4. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000018  _FLwrite_PARM_2                    flmem
+     00000018  __divsint_PARM_2                   _divuint
+     00000018  __divslong_PARM_2                  _divulong
+     00000018  __divuint_PARM_2                   _divuint
+     00000018  __divulong_PARM_2                  _divulong
+     00000018  __gptrput_PARM_2                   _gptrput
+     00000018  __modsint_PARM_2                   _moduint
+     00000018  __moduint_PARM_2                   _moduint
+     00000018  __mulint_PARM_2                    _mulint
+     00000018  __mullong_PARM_2                   _mullong
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+SSEG                                0000004B    000000B5 =         181. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000004B  __start__stack                     lvd
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+HOME                                00000000    00000011 =          17. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   0000000E  __sdcc_program_startup             lvd
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT0                             00000011    00000003 =           3. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000011  __sdcc_gsinit_startup              
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 16.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT2                             00000014    0000000A =          10. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 17.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT3                             0000001E    00000022 =          34. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   0000001E  __mcs51_genXINIT                   
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 18.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT4                             00000040    0000002A =          42. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000040  __mcs51_genRAMCLEAR                
+C:   00000046  __mcs51_genXRAMCLEAR               
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 19.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT                              0000006A    0000000C =          12. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 20.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSFINAL                             00000076    00000003 =           3. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 21.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CSEG                                00000079    00000BBC =        3004. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000079  _Timer0_ISR                        lvd
+C:   000000DC  _TMR0init                          lvd
+C:   000000FF  _GPIOinit                          lvd
+C:   00000124  _main                              lvd
+C:   00000297  _median                            adc
+C:   0000030C  _BGread                            adc
+C:   000004A1  _ADCread                           adc
+C:   000004CC  _ADCproc                           adc
+C:   00000680  _ADCinit                           adc
+C:   00000687  _LShortMake                        kbd
+C:   000006DB  _LLongMake                         kbd
+C:   0000072C  _RShortMake                        kbd
+C:   00000785  _RLongMake                         kbd
+C:   000007D5  _KBDinit                           kbd
+C:   000007DF  _KBDproc                           kbd
+C:   000008A4  _DSPscan                           dsp
+C:   00000948  _DSPinit                           dsp
+C:   00000952  _FLwrite                           flmem
+C:   000009B2  _FLread                            flmem
+C:   000009BA  _FLinit                            flmem
+C:   00000A42  __divuint                          _divuint
+C:   00000A6B  __divulong                         _divulong
+C:   00000AD0  __gptrput                          _gptrput
+C:   00000AEB  __mulint                           _mulint
+C:   00000AEB  __mulint_dummy                     _mulint
+C:   00000B08  __mullong                          _mullong
+C:   00000B08  __mullong_dummy                    _mullong
+C:   00000B76  __moduint                          _moduint
+C:   00000BC3  __divslong                         _divslong
+C:   00000C15  __gptrget                          _gptrget
+C:   00000C31  __sdcc_external_startup            _startup
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 22.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CONST                               00000C35    00000036 =          54. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000C35  _P0dgt                             dsp
+C:   00000C47  _P1dgt                             dsp
+C:   00000C59  _P3dgt                             dsp
+ASxxxx Linker V03.00 + NoICE + sdld,  page 23.
+
+Files Linked                              [ module(s) ]
+
+lvd.rel                                   [  ]
+adc.rel                                   [  ]
+kbd.rel                                   [  ]
+dsp.rel                                   [  ]
+flmem.rel                                 [  ]
+
+
+Libraries Linked                          [ object file ]
+
+/usr/local/bin/../share/sdcc/lib/small/libint.lib
+                                          [ _divuint.rel ]
+/usr/local/bin/../share/sdcc/lib/small/liblong.lib
+                                          [ _divulong.rel ]
+/usr/local/bin/../share/sdcc/lib/small/mcs51.lib
+                                          [ crtclear.rel ]
+/usr/local/bin/../share/sdcc/lib/small/mcs51.lib
+                                          [ crtxinit.rel ]
+/usr/local/bin/../share/sdcc/lib/small/libsdcc.lib
+                                          [ _gptrput.rel ]
+/usr/local/bin/../share/sdcc/lib/small/libint.lib
+                                          [ _mulint.rel ]
+/usr/local/bin/../share/sdcc/lib/small/liblong.lib
+                                          [ _mullong.rel ]
+/usr/local/bin/../share/sdcc/lib/small/libint.lib
+                                          [ _moduint.rel ]
+/usr/local/bin/../share/sdcc/lib/small/mcs51.lib
+                                          [ crtxclear.rel ]
+/usr/local/bin/../share/sdcc/lib/small/liblong.lib
+                                          [ _divslong.rel ]
+/usr/local/bin/../share/sdcc/lib/small/mcs51.lib
+                                          [ crtpagesfr.rel ]
+/usr/local/bin/../share/sdcc/lib/small/mcs51.lib
+                                          [ crtstart.rel ]
+/usr/local/bin/../share/sdcc/lib/small/libsdcc.lib
+                                          [ _gptrget.rel ]
+/usr/local/bin/../share/sdcc/lib/small/libsdcc.lib
+                                          [ _startup.rel ]
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 24.
+
+User Base Address Definitions
+
+HOME = 0x0000
+XSEG = 0x0001
+PSEG = 0x0001
+ISEG = 0x0000
+BSEG = 0x0000
+
+

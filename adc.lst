@@ -1,0 +1,1306 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 3.6.0 #9615 (Linux)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module adc
+                                      6 	.optsdcc -mmcs51 --model-small
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _median
+                                     12 	.globl _MOSI
+                                     13 	.globl _P00
+                                     14 	.globl _MISO
+                                     15 	.globl _P01
+                                     16 	.globl _RXD_1
+                                     17 	.globl _P02
+                                     18 	.globl _P03
+                                     19 	.globl _STADC
+                                     20 	.globl _P04
+                                     21 	.globl _P05
+                                     22 	.globl _TXD
+                                     23 	.globl _P06
+                                     24 	.globl _RXD
+                                     25 	.globl _P07
+                                     26 	.globl _IT0
+                                     27 	.globl _IE0
+                                     28 	.globl _IT1
+                                     29 	.globl _IE1
+                                     30 	.globl _TR0
+                                     31 	.globl _TF0
+                                     32 	.globl _TR1
+                                     33 	.globl _TF1
+                                     34 	.globl _P10
+                                     35 	.globl _P11
+                                     36 	.globl _P12
+                                     37 	.globl _SCL
+                                     38 	.globl _P13
+                                     39 	.globl _SDA
+                                     40 	.globl _P14
+                                     41 	.globl _P15
+                                     42 	.globl _TXD_1
+                                     43 	.globl _P16
+                                     44 	.globl _P17
+                                     45 	.globl _RI
+                                     46 	.globl _TI
+                                     47 	.globl _RB8
+                                     48 	.globl _TB8
+                                     49 	.globl _REN
+                                     50 	.globl _SM2
+                                     51 	.globl _SM1
+                                     52 	.globl _FE
+                                     53 	.globl _SM0
+                                     54 	.globl _P20
+                                     55 	.globl _EX0
+                                     56 	.globl _ET0
+                                     57 	.globl _EX1
+                                     58 	.globl _ET1
+                                     59 	.globl _ES
+                                     60 	.globl _EBOD
+                                     61 	.globl _EADC
+                                     62 	.globl _EA
+                                     63 	.globl _P30
+                                     64 	.globl _PX0
+                                     65 	.globl _PT0
+                                     66 	.globl _PX1
+                                     67 	.globl _PT1
+                                     68 	.globl _PS
+                                     69 	.globl _PBOD
+                                     70 	.globl _PADC
+                                     71 	.globl _I2CPX
+                                     72 	.globl _AA
+                                     73 	.globl _SI
+                                     74 	.globl _STO
+                                     75 	.globl _STA
+                                     76 	.globl _I2CEN
+                                     77 	.globl _CM_RL2
+                                     78 	.globl _TR2
+                                     79 	.globl _TF2
+                                     80 	.globl _P
+                                     81 	.globl _OV
+                                     82 	.globl _RS0
+                                     83 	.globl _RS1
+                                     84 	.globl _F0
+                                     85 	.globl _AC
+                                     86 	.globl _CY
+                                     87 	.globl _CLRPWM
+                                     88 	.globl _PWMF
+                                     89 	.globl _LOAD
+                                     90 	.globl _PWMRUN
+                                     91 	.globl _ADCHS0
+                                     92 	.globl _ADCHS1
+                                     93 	.globl _ADCHS2
+                                     94 	.globl _ADCHS3
+                                     95 	.globl _ETGSEL0
+                                     96 	.globl _ETGSEL1
+                                     97 	.globl _ADCS
+                                     98 	.globl _ADCF
+                                     99 	.globl _RI_1
+                                    100 	.globl _TI_1
+                                    101 	.globl _RB8_1
+                                    102 	.globl _TB8_1
+                                    103 	.globl _REN_1
+                                    104 	.globl _SM2_1
+                                    105 	.globl _SM1_1
+                                    106 	.globl _FE_1
+                                    107 	.globl _SM0_1
+                                    108 	.globl _EIPH1
+                                    109 	.globl _EIP1
+                                    110 	.globl _PMD
+                                    111 	.globl _PMEN
+                                    112 	.globl _PDTCNT
+                                    113 	.globl _PDTEN
+                                    114 	.globl _SCON_1
+                                    115 	.globl _EIPH
+                                    116 	.globl _AINDIDS
+                                    117 	.globl _SPDR
+                                    118 	.globl _SPSR
+                                    119 	.globl _SPCR2
+                                    120 	.globl _SPCR
+                                    121 	.globl _CAPCON4
+                                    122 	.globl _CAPCON3
+                                    123 	.globl _B
+                                    124 	.globl _EIP
+                                    125 	.globl _C2H
+                                    126 	.globl _C2L
+                                    127 	.globl _PIF
+                                    128 	.globl _PIPEN
+                                    129 	.globl _PINEN
+                                    130 	.globl _PICON
+                                    131 	.globl _ADCCON0
+                                    132 	.globl _C1H
+                                    133 	.globl _C1L
+                                    134 	.globl _C0H
+                                    135 	.globl _C0L
+                                    136 	.globl _ADCDLY
+                                    137 	.globl _ADCCON2
+                                    138 	.globl _ADCCON1
+                                    139 	.globl _ACC
+                                    140 	.globl _PWMCON1
+                                    141 	.globl _PIOCON0
+                                    142 	.globl _PWM3L
+                                    143 	.globl _PWM2L
+                                    144 	.globl _PWM1L
+                                    145 	.globl _PWM0L
+                                    146 	.globl _PWMPL
+                                    147 	.globl _PWMCON0
+                                    148 	.globl _FBD
+                                    149 	.globl _PNP
+                                    150 	.globl _PWM3H
+                                    151 	.globl _PWM2H
+                                    152 	.globl _PWM1H
+                                    153 	.globl _PWM0H
+                                    154 	.globl _PWMPH
+                                    155 	.globl _PSW
+                                    156 	.globl _ADCMPH
+                                    157 	.globl _ADCMPL
+                                    158 	.globl _PWM5L
+                                    159 	.globl _TH2
+                                    160 	.globl _PWM4L
+                                    161 	.globl _TL2
+                                    162 	.globl _RCMP2H
+                                    163 	.globl _RCMP2L
+                                    164 	.globl _T2MOD
+                                    165 	.globl _T2CON
+                                    166 	.globl _TA
+                                    167 	.globl _PIOCON1
+                                    168 	.globl _RH3
+                                    169 	.globl _PWM5H
+                                    170 	.globl _RL3
+                                    171 	.globl _PWM4H
+                                    172 	.globl _T3CON
+                                    173 	.globl _ADCRH
+                                    174 	.globl _ADCRL
+                                    175 	.globl _I2ADDR
+                                    176 	.globl _I2CON
+                                    177 	.globl _I2TOC
+                                    178 	.globl _I2CLK
+                                    179 	.globl _I2STAT
+                                    180 	.globl _I2DAT
+                                    181 	.globl _SADDR_1
+                                    182 	.globl _SADEN_1
+                                    183 	.globl _SADEN
+                                    184 	.globl _IP
+                                    185 	.globl _PWMINTC
+                                    186 	.globl _IPH
+                                    187 	.globl _P2S
+                                    188 	.globl _P1SR
+                                    189 	.globl _P1M2
+                                    190 	.globl _P1S
+                                    191 	.globl _P1M1
+                                    192 	.globl _P0SR
+                                    193 	.globl _P0M2
+                                    194 	.globl _P0S
+                                    195 	.globl _P0M1
+                                    196 	.globl _P3
+                                    197 	.globl _IAPCN
+                                    198 	.globl _IAPFD
+                                    199 	.globl _P3SR
+                                    200 	.globl _P3M2
+                                    201 	.globl _P3S
+                                    202 	.globl _P3M1
+                                    203 	.globl _BODCON1
+                                    204 	.globl _WDCON
+                                    205 	.globl _SADDR
+                                    206 	.globl _IE
+                                    207 	.globl _IAPAH
+                                    208 	.globl _IAPAL
+                                    209 	.globl _IAPUEN
+                                    210 	.globl _IAPTRG
+                                    211 	.globl _BODCON0
+                                    212 	.globl _AUXR1
+                                    213 	.globl _P2
+                                    214 	.globl _CHPCON
+                                    215 	.globl _EIE1
+                                    216 	.globl _EIE
+                                    217 	.globl _SBUF_1
+                                    218 	.globl _SBUF
+                                    219 	.globl _SCON
+                                    220 	.globl _CKEN
+                                    221 	.globl _CKSWT
+                                    222 	.globl _CKDIV
+                                    223 	.globl _CAPCON2
+                                    224 	.globl _CAPCON1
+                                    225 	.globl _CAPCON0
+                                    226 	.globl _SFRS
+                                    227 	.globl _P1
+                                    228 	.globl _WKCON
+                                    229 	.globl _CKCON
+                                    230 	.globl _TH1
+                                    231 	.globl _TH0
+                                    232 	.globl _TL1
+                                    233 	.globl _TL0
+                                    234 	.globl _TMOD
+                                    235 	.globl _TCON
+                                    236 	.globl _PCON
+                                    237 	.globl _RWK
+                                    238 	.globl _RCTRIM1
+                                    239 	.globl _RCTRIM0
+                                    240 	.globl _DPH
+                                    241 	.globl _DPL
+                                    242 	.globl _SP
+                                    243 	.globl _P0
+                                    244 	.globl _BGflash
+                                    245 	.globl _BGMark
+                                    246 	.globl _BG_Voltage
+                                    247 	.globl _ADCvdd
+                                    248 	.globl _ADCv6
+                                    249 	.globl _ADCch6
+                                    250 	.globl _vBG
+                                    251 	.globl _ADCbg
+                                    252 	.globl _ADCsmp
+                                    253 	.globl _ADCcc
+                                    254 	.globl _ADCstate
+                                    255 	.globl _v3
+                                    256 	.globl _v2
+                                    257 	.globl _v1
+                                    258 	.globl _BGread
+                                    259 	.globl _ADCread
+                                    260 	.globl _ADCproc
+                                    261 	.globl _ADCinit
+                                    262 ;--------------------------------------------------------
+                                    263 ; special function registers
+                                    264 ;--------------------------------------------------------
+                                    265 	.area RSEG    (ABS,DATA)
+      000000                        266 	.org 0x0000
+                           000080   267 _P0	=	0x0080
+                           000081   268 _SP	=	0x0081
+                           000082   269 _DPL	=	0x0082
+                           000083   270 _DPH	=	0x0083
+                           000084   271 _RCTRIM0	=	0x0084
+                           000085   272 _RCTRIM1	=	0x0085
+                           000086   273 _RWK	=	0x0086
+                           000087   274 _PCON	=	0x0087
+                           000088   275 _TCON	=	0x0088
+                           000089   276 _TMOD	=	0x0089
+                           00008A   277 _TL0	=	0x008a
+                           00008B   278 _TL1	=	0x008b
+                           00008C   279 _TH0	=	0x008c
+                           00008D   280 _TH1	=	0x008d
+                           00008E   281 _CKCON	=	0x008e
+                           00008F   282 _WKCON	=	0x008f
+                           000090   283 _P1	=	0x0090
+                           000091   284 _SFRS	=	0x0091
+                           000092   285 _CAPCON0	=	0x0092
+                           000093   286 _CAPCON1	=	0x0093
+                           000094   287 _CAPCON2	=	0x0094
+                           000095   288 _CKDIV	=	0x0095
+                           000096   289 _CKSWT	=	0x0096
+                           000097   290 _CKEN	=	0x0097
+                           000098   291 _SCON	=	0x0098
+                           000099   292 _SBUF	=	0x0099
+                           00009A   293 _SBUF_1	=	0x009a
+                           00009B   294 _EIE	=	0x009b
+                           00009C   295 _EIE1	=	0x009c
+                           00009F   296 _CHPCON	=	0x009f
+                           0000A0   297 _P2	=	0x00a0
+                           0000A2   298 _AUXR1	=	0x00a2
+                           0000A3   299 _BODCON0	=	0x00a3
+                           0000A4   300 _IAPTRG	=	0x00a4
+                           0000A5   301 _IAPUEN	=	0x00a5
+                           0000A6   302 _IAPAL	=	0x00a6
+                           0000A7   303 _IAPAH	=	0x00a7
+                           0000A8   304 _IE	=	0x00a8
+                           0000A9   305 _SADDR	=	0x00a9
+                           0000AA   306 _WDCON	=	0x00aa
+                           0000AB   307 _BODCON1	=	0x00ab
+                           0000AC   308 _P3M1	=	0x00ac
+                           0000AC   309 _P3S	=	0x00ac
+                           0000AD   310 _P3M2	=	0x00ad
+                           0000AD   311 _P3SR	=	0x00ad
+                           0000AE   312 _IAPFD	=	0x00ae
+                           0000AF   313 _IAPCN	=	0x00af
+                           0000B0   314 _P3	=	0x00b0
+                           0000B1   315 _P0M1	=	0x00b1
+                           0000B1   316 _P0S	=	0x00b1
+                           0000B2   317 _P0M2	=	0x00b2
+                           0000B2   318 _P0SR	=	0x00b2
+                           0000B3   319 _P1M1	=	0x00b3
+                           0000B3   320 _P1S	=	0x00b3
+                           0000B4   321 _P1M2	=	0x00b4
+                           0000B4   322 _P1SR	=	0x00b4
+                           0000B5   323 _P2S	=	0x00b5
+                           0000B7   324 _IPH	=	0x00b7
+                           0000B7   325 _PWMINTC	=	0x00b7
+                           0000B8   326 _IP	=	0x00b8
+                           0000B9   327 _SADEN	=	0x00b9
+                           0000BA   328 _SADEN_1	=	0x00ba
+                           0000BB   329 _SADDR_1	=	0x00bb
+                           0000BC   330 _I2DAT	=	0x00bc
+                           0000BD   331 _I2STAT	=	0x00bd
+                           0000BE   332 _I2CLK	=	0x00be
+                           0000BF   333 _I2TOC	=	0x00bf
+                           0000C0   334 _I2CON	=	0x00c0
+                           0000C1   335 _I2ADDR	=	0x00c1
+                           0000C2   336 _ADCRL	=	0x00c2
+                           0000C3   337 _ADCRH	=	0x00c3
+                           0000C4   338 _T3CON	=	0x00c4
+                           0000C4   339 _PWM4H	=	0x00c4
+                           0000C5   340 _RL3	=	0x00c5
+                           0000C5   341 _PWM5H	=	0x00c5
+                           0000C6   342 _RH3	=	0x00c6
+                           0000C6   343 _PIOCON1	=	0x00c6
+                           0000C7   344 _TA	=	0x00c7
+                           0000C8   345 _T2CON	=	0x00c8
+                           0000C9   346 _T2MOD	=	0x00c9
+                           0000CA   347 _RCMP2L	=	0x00ca
+                           0000CB   348 _RCMP2H	=	0x00cb
+                           0000CC   349 _TL2	=	0x00cc
+                           0000CC   350 _PWM4L	=	0x00cc
+                           0000CD   351 _TH2	=	0x00cd
+                           0000CD   352 _PWM5L	=	0x00cd
+                           0000CE   353 _ADCMPL	=	0x00ce
+                           0000CF   354 _ADCMPH	=	0x00cf
+                           0000D0   355 _PSW	=	0x00d0
+                           0000D1   356 _PWMPH	=	0x00d1
+                           0000D2   357 _PWM0H	=	0x00d2
+                           0000D3   358 _PWM1H	=	0x00d3
+                           0000D4   359 _PWM2H	=	0x00d4
+                           0000D5   360 _PWM3H	=	0x00d5
+                           0000D6   361 _PNP	=	0x00d6
+                           0000D7   362 _FBD	=	0x00d7
+                           0000D8   363 _PWMCON0	=	0x00d8
+                           0000D9   364 _PWMPL	=	0x00d9
+                           0000DA   365 _PWM0L	=	0x00da
+                           0000DB   366 _PWM1L	=	0x00db
+                           0000DC   367 _PWM2L	=	0x00dc
+                           0000DD   368 _PWM3L	=	0x00dd
+                           0000DE   369 _PIOCON0	=	0x00de
+                           0000DF   370 _PWMCON1	=	0x00df
+                           0000E0   371 _ACC	=	0x00e0
+                           0000E1   372 _ADCCON1	=	0x00e1
+                           0000E2   373 _ADCCON2	=	0x00e2
+                           0000E3   374 _ADCDLY	=	0x00e3
+                           0000E4   375 _C0L	=	0x00e4
+                           0000E5   376 _C0H	=	0x00e5
+                           0000E6   377 _C1L	=	0x00e6
+                           0000E7   378 _C1H	=	0x00e7
+                           0000E8   379 _ADCCON0	=	0x00e8
+                           0000E9   380 _PICON	=	0x00e9
+                           0000EA   381 _PINEN	=	0x00ea
+                           0000EB   382 _PIPEN	=	0x00eb
+                           0000EC   383 _PIF	=	0x00ec
+                           0000ED   384 _C2L	=	0x00ed
+                           0000EE   385 _C2H	=	0x00ee
+                           0000EF   386 _EIP	=	0x00ef
+                           0000F0   387 _B	=	0x00f0
+                           0000F1   388 _CAPCON3	=	0x00f1
+                           0000F2   389 _CAPCON4	=	0x00f2
+                           0000F3   390 _SPCR	=	0x00f3
+                           0000F3   391 _SPCR2	=	0x00f3
+                           0000F4   392 _SPSR	=	0x00f4
+                           0000F5   393 _SPDR	=	0x00f5
+                           0000F6   394 _AINDIDS	=	0x00f6
+                           0000F7   395 _EIPH	=	0x00f7
+                           0000F8   396 _SCON_1	=	0x00f8
+                           0000F9   397 _PDTEN	=	0x00f9
+                           0000FA   398 _PDTCNT	=	0x00fa
+                           0000FB   399 _PMEN	=	0x00fb
+                           0000FC   400 _PMD	=	0x00fc
+                           0000FE   401 _EIP1	=	0x00fe
+                           0000FF   402 _EIPH1	=	0x00ff
+                                    403 ;--------------------------------------------------------
+                                    404 ; special function bits
+                                    405 ;--------------------------------------------------------
+                                    406 	.area RSEG    (ABS,DATA)
+      000000                        407 	.org 0x0000
+                           0000FF   408 _SM0_1	=	0x00ff
+                           0000FF   409 _FE_1	=	0x00ff
+                           0000FE   410 _SM1_1	=	0x00fe
+                           0000FD   411 _SM2_1	=	0x00fd
+                           0000FC   412 _REN_1	=	0x00fc
+                           0000FB   413 _TB8_1	=	0x00fb
+                           0000FA   414 _RB8_1	=	0x00fa
+                           0000F9   415 _TI_1	=	0x00f9
+                           0000F8   416 _RI_1	=	0x00f8
+                           0000EF   417 _ADCF	=	0x00ef
+                           0000EE   418 _ADCS	=	0x00ee
+                           0000ED   419 _ETGSEL1	=	0x00ed
+                           0000EC   420 _ETGSEL0	=	0x00ec
+                           0000EB   421 _ADCHS3	=	0x00eb
+                           0000EA   422 _ADCHS2	=	0x00ea
+                           0000E9   423 _ADCHS1	=	0x00e9
+                           0000E8   424 _ADCHS0	=	0x00e8
+                           0000DF   425 _PWMRUN	=	0x00df
+                           0000DE   426 _LOAD	=	0x00de
+                           0000DD   427 _PWMF	=	0x00dd
+                           0000DC   428 _CLRPWM	=	0x00dc
+                           0000D7   429 _CY	=	0x00d7
+                           0000D6   430 _AC	=	0x00d6
+                           0000D5   431 _F0	=	0x00d5
+                           0000D4   432 _RS1	=	0x00d4
+                           0000D3   433 _RS0	=	0x00d3
+                           0000D2   434 _OV	=	0x00d2
+                           0000D0   435 _P	=	0x00d0
+                           0000CF   436 _TF2	=	0x00cf
+                           0000CA   437 _TR2	=	0x00ca
+                           0000C8   438 _CM_RL2	=	0x00c8
+                           0000C6   439 _I2CEN	=	0x00c6
+                           0000C5   440 _STA	=	0x00c5
+                           0000C4   441 _STO	=	0x00c4
+                           0000C3   442 _SI	=	0x00c3
+                           0000C2   443 _AA	=	0x00c2
+                           0000C0   444 _I2CPX	=	0x00c0
+                           0000BE   445 _PADC	=	0x00be
+                           0000BD   446 _PBOD	=	0x00bd
+                           0000BC   447 _PS	=	0x00bc
+                           0000BB   448 _PT1	=	0x00bb
+                           0000BA   449 _PX1	=	0x00ba
+                           0000B9   450 _PT0	=	0x00b9
+                           0000B8   451 _PX0	=	0x00b8
+                           0000B0   452 _P30	=	0x00b0
+                           0000AF   453 _EA	=	0x00af
+                           0000AE   454 _EADC	=	0x00ae
+                           0000AD   455 _EBOD	=	0x00ad
+                           0000AC   456 _ES	=	0x00ac
+                           0000AB   457 _ET1	=	0x00ab
+                           0000AA   458 _EX1	=	0x00aa
+                           0000A9   459 _ET0	=	0x00a9
+                           0000A8   460 _EX0	=	0x00a8
+                           0000A0   461 _P20	=	0x00a0
+                           00009F   462 _SM0	=	0x009f
+                           00009F   463 _FE	=	0x009f
+                           00009E   464 _SM1	=	0x009e
+                           00009D   465 _SM2	=	0x009d
+                           00009C   466 _REN	=	0x009c
+                           00009B   467 _TB8	=	0x009b
+                           00009A   468 _RB8	=	0x009a
+                           000099   469 _TI	=	0x0099
+                           000098   470 _RI	=	0x0098
+                           000097   471 _P17	=	0x0097
+                           000096   472 _P16	=	0x0096
+                           000096   473 _TXD_1	=	0x0096
+                           000095   474 _P15	=	0x0095
+                           000094   475 _P14	=	0x0094
+                           000094   476 _SDA	=	0x0094
+                           000093   477 _P13	=	0x0093
+                           000093   478 _SCL	=	0x0093
+                           000092   479 _P12	=	0x0092
+                           000091   480 _P11	=	0x0091
+                           000090   481 _P10	=	0x0090
+                           00008F   482 _TF1	=	0x008f
+                           00008E   483 _TR1	=	0x008e
+                           00008D   484 _TF0	=	0x008d
+                           00008C   485 _TR0	=	0x008c
+                           00008B   486 _IE1	=	0x008b
+                           00008A   487 _IT1	=	0x008a
+                           000089   488 _IE0	=	0x0089
+                           000088   489 _IT0	=	0x0088
+                           000087   490 _P07	=	0x0087
+                           000087   491 _RXD	=	0x0087
+                           000086   492 _P06	=	0x0086
+                           000086   493 _TXD	=	0x0086
+                           000085   494 _P05	=	0x0085
+                           000084   495 _P04	=	0x0084
+                           000084   496 _STADC	=	0x0084
+                           000083   497 _P03	=	0x0083
+                           000082   498 _P02	=	0x0082
+                           000082   499 _RXD_1	=	0x0082
+                           000081   500 _P01	=	0x0081
+                           000081   501 _MISO	=	0x0081
+                           000080   502 _P00	=	0x0080
+                           000080   503 _MOSI	=	0x0080
+                                    504 ;--------------------------------------------------------
+                                    505 ; overlayable register banks
+                                    506 ;--------------------------------------------------------
+                                    507 	.area REG_BANK_0	(REL,OVR,DATA)
+      000000                        508 	.ds 8
+                                    509 ;--------------------------------------------------------
+                                    510 ; internal ram data
+                                    511 ;--------------------------------------------------------
+                                    512 	.area DSEG    (DATA)
+      000000                        513 _v1::
+      000000                        514 	.ds 2
+      000002                        515 _v2::
+      000002                        516 	.ds 2
+      000004                        517 _v3::
+      000004                        518 	.ds 2
+      000006                        519 _ADCstate::
+      000006                        520 	.ds 1
+      000007                        521 _ADCcc::
+      000007                        522 	.ds 1
+      000008                        523 _ADCsmp::
+      000008                        524 	.ds 2
+      00000A                        525 _ADCbg::
+      00000A                        526 	.ds 2
+      00000C                        527 _vBG::
+      00000C                        528 	.ds 2
+      00000E                        529 _ADCch6::
+      00000E                        530 	.ds 2
+      000010                        531 _ADCv6::
+      000010                        532 	.ds 2
+      000012                        533 _ADCvdd::
+      000012                        534 	.ds 2
+      000014                        535 _BG_Voltage::
+      000014                        536 	.ds 2
+      000016                        537 _BGMark::
+      000016                        538 	.ds 1
+      000017                        539 _BGflash::
+      000017                        540 	.ds 2
+                                    541 ;--------------------------------------------------------
+                                    542 ; overlayable items in internal ram 
+                                    543 ;--------------------------------------------------------
+                                    544 	.area	OSEG    (OVR,DATA)
+                                    545 ;--------------------------------------------------------
+                                    546 ; indirectly addressable internal ram data
+                                    547 ;--------------------------------------------------------
+                                    548 	.area ISEG    (DATA)
+                                    549 ;--------------------------------------------------------
+                                    550 ; absolute internal ram data
+                                    551 ;--------------------------------------------------------
+                                    552 	.area IABS    (ABS,DATA)
+                                    553 	.area IABS    (ABS,DATA)
+                                    554 ;--------------------------------------------------------
+                                    555 ; bit data
+                                    556 ;--------------------------------------------------------
+                                    557 	.area BSEG    (BIT)
+      000000                        558 _median_sloc0_1_0:
+      000000                        559 	.ds 1
+      000001                        560 _median_sloc1_1_0:
+      000001                        561 	.ds 1
+                                    562 ;--------------------------------------------------------
+                                    563 ; paged external ram data
+                                    564 ;--------------------------------------------------------
+                                    565 	.area PSEG    (PAG,XDATA)
+                                    566 ;--------------------------------------------------------
+                                    567 ; external ram data
+                                    568 ;--------------------------------------------------------
+                                    569 	.area XSEG    (XDATA)
+                                    570 ;--------------------------------------------------------
+                                    571 ; absolute external ram data
+                                    572 ;--------------------------------------------------------
+                                    573 	.area XABS    (ABS,XDATA)
+                                    574 ;--------------------------------------------------------
+                                    575 ; external initialized ram data
+                                    576 ;--------------------------------------------------------
+                                    577 	.area XISEG   (XDATA)
+                                    578 	.area HOME    (CODE)
+                                    579 	.area GSINIT0 (CODE)
+                                    580 	.area GSINIT1 (CODE)
+                                    581 	.area GSINIT2 (CODE)
+                                    582 	.area GSINIT3 (CODE)
+                                    583 	.area GSINIT4 (CODE)
+                                    584 	.area GSINIT5 (CODE)
+                                    585 	.area GSINIT  (CODE)
+                                    586 	.area GSFINAL (CODE)
+                                    587 	.area CSEG    (CODE)
+                                    588 ;--------------------------------------------------------
+                                    589 ; global & static initialisations
+                                    590 ;--------------------------------------------------------
+                                    591 	.area HOME    (CODE)
+                                    592 	.area GSINIT  (CODE)
+                                    593 	.area GSFINAL (CODE)
+                                    594 	.area GSINIT  (CODE)
+                                    595 ;--------------------------------------------------------
+                                    596 ; Home
+                                    597 ;--------------------------------------------------------
+                                    598 	.area HOME    (CODE)
+                                    599 	.area HOME    (CODE)
+                                    600 ;--------------------------------------------------------
+                                    601 ; code
+                                    602 ;--------------------------------------------------------
+                                    603 	.area CSEG    (CODE)
+                                    604 ;------------------------------------------------------------
+                                    605 ;Allocation info for local variables in function 'median'
+                                    606 ;------------------------------------------------------------
+                                    607 ;	adc.c:14: unsigned int median( void )
+                                    608 ;	-----------------------------------------
+                                    609 ;	 function median
+                                    610 ;	-----------------------------------------
+      000000                        611 _median:
+                           000007   612 	ar7 = 0x07
+                           000006   613 	ar6 = 0x06
+                           000005   614 	ar5 = 0x05
+                           000004   615 	ar4 = 0x04
+                           000003   616 	ar3 = 0x03
+                           000002   617 	ar2 = 0x02
+                           000001   618 	ar1 = 0x01
+                           000000   619 	ar0 = 0x00
+                                    620 ;	adc.c:16: if( (v1 <= v2) && (v1 <= v3) )
+      000000 C3               [12]  621 	clr	c
+      000001 E5*02            [12]  622 	mov	a,_v2
+      000003 95*00            [12]  623 	subb	a,_v1
+      000005 E5*03            [12]  624 	mov	a,(_v2 + 1)
+      000007 95*01            [12]  625 	subb	a,(_v1 + 1)
+      000009 92*00            [24]  626 	mov	_median_sloc0_1_0,c
+      00000B 40 26            [24]  627 	jc	00106$
+      00000D C3               [12]  628 	clr	c
+      00000E E5*04            [12]  629 	mov	a,_v3
+      000010 95*00            [12]  630 	subb	a,_v1
+      000012 E5*05            [12]  631 	mov	a,(_v3 + 1)
+      000014 95*01            [12]  632 	subb	a,(_v1 + 1)
+                                    633 ;	adc.c:18: return (v2 <= v3) ? v2 : v3;
+      000016 40 1B            [24]  634 	jc	00106$
+      000018 E5*04            [12]  635 	mov	a,_v3
+      00001A 95*02            [12]  636 	subb	a,_v2
+      00001C E5*05            [12]  637 	mov	a,(_v3 + 1)
+      00001E 95*03            [12]  638 	subb	a,(_v2 + 1)
+      000020 92*01            [24]  639 	mov	_median_sloc1_1_0,c
+      000022 40 06            [24]  640 	jc	00111$
+      000024 AE*02            [24]  641 	mov	r6,_v2
+      000026 AF*03            [24]  642 	mov	r7,(_v2 + 1)
+      000028 80 04            [24]  643 	sjmp	00112$
+      00002A                        644 00111$:
+      00002A AE*04            [24]  645 	mov	r6,_v3
+      00002C AF*05            [24]  646 	mov	r7,(_v3 + 1)
+      00002E                        647 00112$:
+      00002E 8E 82            [24]  648 	mov	dpl,r6
+      000030 8F 83            [24]  649 	mov	dph,r7
+      000032 22               [24]  650 	ret
+      000033                        651 00106$:
+                                    652 ;	adc.c:22: if( (v2 <= v1) && (v2 <= v3) )
+      000033 C3               [12]  653 	clr	c
+      000034 E5*00            [12]  654 	mov	a,_v1
+      000036 95*02            [12]  655 	subb	a,_v2
+      000038 E5*01            [12]  656 	mov	a,(_v1 + 1)
+      00003A 95*03            [12]  657 	subb	a,(_v2 + 1)
+      00003C 40 25            [24]  658 	jc	00102$
+      00003E E5*04            [12]  659 	mov	a,_v3
+      000040 95*02            [12]  660 	subb	a,_v2
+      000042 E5*05            [12]  661 	mov	a,(_v3 + 1)
+      000044 95*03            [12]  662 	subb	a,(_v2 + 1)
+                                    663 ;	adc.c:24: return (v1 <= v3) ? v1 : v3;
+      000046 40 1B            [24]  664 	jc	00102$
+      000048 E5*04            [12]  665 	mov	a,_v3
+      00004A 95*00            [12]  666 	subb	a,_v1
+      00004C E5*05            [12]  667 	mov	a,(_v3 + 1)
+      00004E 95*01            [12]  668 	subb	a,(_v1 + 1)
+      000050 92*01            [24]  669 	mov	_median_sloc1_1_0,c
+      000052 40 06            [24]  670 	jc	00113$
+      000054 AE*00            [24]  671 	mov	r6,_v1
+      000056 AF*01            [24]  672 	mov	r7,(_v1 + 1)
+      000058 80 04            [24]  673 	sjmp	00114$
+      00005A                        674 00113$:
+      00005A AE*04            [24]  675 	mov	r6,_v3
+      00005C AF*05            [24]  676 	mov	r7,(_v3 + 1)
+      00005E                        677 00114$:
+      00005E 8E 82            [24]  678 	mov	dpl,r6
+      000060 8F 83            [24]  679 	mov	dph,r7
+      000062 22               [24]  680 	ret
+      000063                        681 00102$:
+                                    682 ;	adc.c:28: return (v1 <= v2) ? v1 : v2;
+      000063 20*00 06         [24]  683 	jb	_median_sloc0_1_0,00115$
+      000066 AE*00            [24]  684 	mov	r6,_v1
+      000068 AF*01            [24]  685 	mov	r7,(_v1 + 1)
+      00006A 80 04            [24]  686 	sjmp	00116$
+      00006C                        687 00115$:
+      00006C AE*02            [24]  688 	mov	r6,_v2
+      00006E AF*03            [24]  689 	mov	r7,(_v2 + 1)
+      000070                        690 00116$:
+      000070 8E 82            [24]  691 	mov	dpl,r6
+      000072 8F 83            [24]  692 	mov	dph,r7
+      000074 22               [24]  693 	ret
+                                    694 ;------------------------------------------------------------
+                                    695 ;Allocation info for local variables in function 'BGread'
+                                    696 ;------------------------------------------------------------
+                                    697 ;BGHigh                    Allocated to registers r4 r5 
+                                    698 ;BGLow                     Allocated to registers r6 r7 
+                                    699 ;BG_Voltage_Temp           Allocated to registers r2 r3 
+                                    700 ;------------------------------------------------------------
+                                    701 ;	adc.c:48: void BGread( void )
+                                    702 ;	-----------------------------------------
+                                    703 ;	 function BGread
+                                    704 ;	-----------------------------------------
+      000075                        705 _BGread:
+                                    706 ;	adc.c:53: set_IAPEN;
+      000075 A2 AF            [12]  707 	mov	c,_EA
+      000077 92*00            [24]  708 	mov	_BIT_TMP,c
+      000079 C2 AF            [12]  709 	clr	_EA
+      00007B 75 C7 AA         [24]  710 	mov	_TA,#0xaa
+      00007E 75 C7 55         [24]  711 	mov	_TA,#0x55
+      000081 43 9F 01         [24]  712 	orl	_CHPCON,#0x01
+      000084 A2*00            [12]  713 	mov	c,_BIT_TMP
+      000086 92 AF            [24]  714 	mov	_EA,c
+                                    715 ;	adc.c:54: IAPCN 		= READ_UID;
+      000088 75 AF 04         [24]  716 	mov	_IAPCN,#0x04
+                                    717 ;	adc.c:55: IAPAL 		= 0x0d;
+      00008B 75 A6 0D         [24]  718 	mov	_IAPAL,#0x0d
+                                    719 ;	adc.c:56: IAPAH 		= 0x00;
+      00008E 75 A7 00         [24]  720 	mov	_IAPAH,#0x00
+                                    721 ;	adc.c:57: set_IAPGO;
+      000091 A2 AF            [12]  722 	mov	c,_EA
+      000093 92*00            [24]  723 	mov	_BIT_TMP,c
+      000095 C2 AF            [12]  724 	clr	_EA
+      000097 75 C7 AA         [24]  725 	mov	_TA,#0xaa
+      00009A 75 C7 55         [24]  726 	mov	_TA,#0x55
+      00009D 43 A4 01         [24]  727 	orl	_IAPTRG,#0x01
+      0000A0 A2*00            [12]  728 	mov	c,_BIT_TMP
+      0000A2 92 AF            [24]  729 	mov	_EA,c
+                                    730 ;	adc.c:59: BGLow 	= IAPFD;
+      0000A4 AE AE            [24]  731 	mov	r6,_IAPFD
+      0000A6 7F 00            [12]  732 	mov	r7,#0x00
+                                    733 ;	adc.c:60: BGMark 	= BGLow & 0xF0;
+      0000A8 74 F0            [12]  734 	mov	a,#0xf0
+      0000AA 5E               [12]  735 	anl	a,r6
+      0000AB FC               [12]  736 	mov	r4,a
+      0000AC 7D 00            [12]  737 	mov	r5,#0x00
+      0000AE 8C*16            [24]  738 	mov	_BGMark,r4
+                                    739 ;	adc.c:62: if( BGMark == 0x80 )
+      0000B0 74 80            [12]  740 	mov	a,#0x80
+      0000B2 B5*16 67         [24]  741 	cjne	a,_BGMark,00102$
+                                    742 ;	adc.c:64: BGLow 		= BGLow & 0x0F;
+      0000B5 53 06 0F         [24]  743 	anl	ar6,#0x0f
+      0000B8 7F 00            [12]  744 	mov	r7,#0x00
+                                    745 ;	adc.c:66: IAPAL 		= 0x0C;
+      0000BA 75 A6 0C         [24]  746 	mov	_IAPAL,#0x0c
+                                    747 ;	adc.c:67: IAPAH 		= 0x00;
+                                    748 ;	1-genFromRTrack replaced	mov	_IAPAH,#0x00
+      0000BD 8F A7            [24]  749 	mov	_IAPAH,r7
+                                    750 ;	adc.c:68: set_IAPGO;
+      0000BF A2 AF            [12]  751 	mov	c,_EA
+      0000C1 92*00            [24]  752 	mov	_BIT_TMP,c
+      0000C3 C2 AF            [12]  753 	clr	_EA
+      0000C5 75 C7 AA         [24]  754 	mov	_TA,#0xaa
+      0000C8 75 C7 55         [24]  755 	mov	_TA,#0x55
+      0000CB 43 A4 01         [24]  756 	orl	_IAPTRG,#0x01
+      0000CE A2*00            [12]  757 	mov	c,_BIT_TMP
+      0000D0 92 AF            [24]  758 	mov	_EA,c
+                                    759 ;	adc.c:69: BGHigh 		= IAPFD;
+      0000D2 AC AE            [24]  760 	mov	r4,_IAPFD
+      0000D4 7D 00            [12]  761 	mov	r5,#0x00
+                                    762 ;	adc.c:71: BGflash 	= (BGHigh << 4) + BGLow;
+      0000D6 8C 02            [24]  763 	mov	ar2,r4
+      0000D8 ED               [12]  764 	mov	a,r5
+      0000D9 C4               [12]  765 	swap	a
+      0000DA 54 F0            [12]  766 	anl	a,#0xf0
+      0000DC CA               [12]  767 	xch	a,r2
+      0000DD C4               [12]  768 	swap	a
+      0000DE CA               [12]  769 	xch	a,r2
+      0000DF 6A               [12]  770 	xrl	a,r2
+      0000E0 CA               [12]  771 	xch	a,r2
+      0000E1 54 F0            [12]  772 	anl	a,#0xf0
+      0000E3 CA               [12]  773 	xch	a,r2
+      0000E4 6A               [12]  774 	xrl	a,r2
+      0000E5 FB               [12]  775 	mov	r3,a
+      0000E6 EE               [12]  776 	mov	a,r6
+      0000E7 2A               [12]  777 	add	a,r2
+      0000E8 F5*17            [12]  778 	mov	_BGflash,a
+      0000EA EF               [12]  779 	mov	a,r7
+      0000EB 3B               [12]  780 	addc	a,r3
+      0000EC F5*18            [12]  781 	mov	(_BGflash + 1),a
+                                    782 ;	adc.c:72: BG_Voltage_Temp = BGflash * 3/4;
+      0000EE 85*17*00         [24]  783 	mov	__mulint_PARM_2,_BGflash
+      0000F1 85*18*01         [24]  784 	mov	(__mulint_PARM_2 + 1),(_BGflash + 1)
+      0000F4 90 00 03         [24]  785 	mov	dptr,#0x0003
+      0000F7 C0 07            [24]  786 	push	ar7
+      0000F9 C0 06            [24]  787 	push	ar6
+      0000FB 12r00r00         [24]  788 	lcall	__mulint
+      0000FE AA 82            [24]  789 	mov	r2,dpl
+      000100 AB 83            [24]  790 	mov	r3,dph
+      000102 D0 06            [24]  791 	pop	ar6
+      000104 D0 07            [24]  792 	pop	ar7
+      000106 EB               [12]  793 	mov	a,r3
+      000107 C3               [12]  794 	clr	c
+      000108 13               [12]  795 	rrc	a
+      000109 CA               [12]  796 	xch	a,r2
+      00010A 13               [12]  797 	rrc	a
+      00010B CA               [12]  798 	xch	a,r2
+      00010C C3               [12]  799 	clr	c
+      00010D 13               [12]  800 	rrc	a
+      00010E CA               [12]  801 	xch	a,r2
+      00010F 13               [12]  802 	rrc	a
+      000110 CA               [12]  803 	xch	a,r2
+      000111 FB               [12]  804 	mov	r3,a
+                                    805 ;	adc.c:74: BG_Voltage 	= BG_Voltage_Temp - 33;			// the actually band gap voltage value is similar this value.
+      000112 EA               [12]  806 	mov	a,r2
+      000113 24 DF            [12]  807 	add	a,#0xdf
+      000115 F5*14            [12]  808 	mov	_BG_Voltage,a
+      000117 EB               [12]  809 	mov	a,r3
+      000118 34 FF            [12]  810 	addc	a,#0xff
+      00011A F5*15            [12]  811 	mov	(_BG_Voltage + 1),a
+      00011C                        812 00102$:
+                                    813 ;	adc.c:77: if( BGMark == 0x00 )
+      00011C E5*16            [12]  814 	mov	a,_BGMark
+      00011E 70 5C            [24]  815 	jnz	00104$
+                                    816 ;	adc.c:79: BGLow 		= BGLow & 0x0F;
+      000120 53 06 0F         [24]  817 	anl	ar6,#0x0f
+      000123 7F 00            [12]  818 	mov	r7,#0x00
+                                    819 ;	adc.c:80: IAPAL 		= 0x0C;
+      000125 75 A6 0C         [24]  820 	mov	_IAPAL,#0x0c
+                                    821 ;	adc.c:81: IAPAH 		= 0x00;
+                                    822 ;	1-genFromRTrack replaced	mov	_IAPAH,#0x00
+      000128 8F A7            [24]  823 	mov	_IAPAH,r7
+                                    824 ;	adc.c:82: set_IAPGO;
+      00012A A2 AF            [12]  825 	mov	c,_EA
+      00012C 92*00            [24]  826 	mov	_BIT_TMP,c
+      00012E C2 AF            [12]  827 	clr	_EA
+      000130 75 C7 AA         [24]  828 	mov	_TA,#0xaa
+      000133 75 C7 55         [24]  829 	mov	_TA,#0x55
+      000136 43 A4 01         [24]  830 	orl	_IAPTRG,#0x01
+      000139 A2*00            [12]  831 	mov	c,_BIT_TMP
+      00013B 92 AF            [24]  832 	mov	_EA,c
+                                    833 ;	adc.c:83: BGHigh 		= IAPFD;
+      00013D AC AE            [24]  834 	mov	r4,_IAPFD
+      00013F 7D 00            [12]  835 	mov	r5,#0x00
+                                    836 ;	adc.c:85: BGflash 	= (BGHigh << 4) + BGLow;
+      000141 8C 02            [24]  837 	mov	ar2,r4
+      000143 ED               [12]  838 	mov	a,r5
+      000144 C4               [12]  839 	swap	a
+      000145 54 F0            [12]  840 	anl	a,#0xf0
+      000147 CA               [12]  841 	xch	a,r2
+      000148 C4               [12]  842 	swap	a
+      000149 CA               [12]  843 	xch	a,r2
+      00014A 6A               [12]  844 	xrl	a,r2
+      00014B CA               [12]  845 	xch	a,r2
+      00014C 54 F0            [12]  846 	anl	a,#0xf0
+      00014E CA               [12]  847 	xch	a,r2
+      00014F 6A               [12]  848 	xrl	a,r2
+      000150 FB               [12]  849 	mov	r3,a
+      000151 EE               [12]  850 	mov	a,r6
+      000152 2A               [12]  851 	add	a,r2
+      000153 F5*17            [12]  852 	mov	_BGflash,a
+      000155 EF               [12]  853 	mov	a,r7
+      000156 3B               [12]  854 	addc	a,r3
+      000157 F5*18            [12]  855 	mov	(_BGflash + 1),a
+                                    856 ;	adc.c:86: BG_Voltage	= BGflash * 3/4;
+      000159 85*17*00         [24]  857 	mov	__mulint_PARM_2,_BGflash
+      00015C 85*18*01         [24]  858 	mov	(__mulint_PARM_2 + 1),(_BGflash + 1)
+      00015F 90 00 03         [24]  859 	mov	dptr,#0x0003
+      000162 12r00r00         [24]  860 	lcall	__mulint
+      000165 AA 82            [24]  861 	mov	r2,dpl
+      000167 AB 83            [24]  862 	mov	r3,dph
+      000169 8A*14            [24]  863 	mov	_BG_Voltage,r2
+      00016B EB               [12]  864 	mov	a,r3
+      00016C C3               [12]  865 	clr	c
+      00016D 13               [12]  866 	rrc	a
+      00016E C5*14            [12]  867 	xch	a,_BG_Voltage
+      000170 13               [12]  868 	rrc	a
+      000171 C5*14            [12]  869 	xch	a,_BG_Voltage
+      000173 C3               [12]  870 	clr	c
+      000174 13               [12]  871 	rrc	a
+      000175 C5*14            [12]  872 	xch	a,_BG_Voltage
+      000177 13               [12]  873 	rrc	a
+      000178 C5*14            [12]  874 	xch	a,_BG_Voltage
+      00017A F5*15            [12]  875 	mov	(_BG_Voltage + 1),a
+      00017C                        876 00104$:
+                                    877 ;	adc.c:89: if( BGMark == 0x90 )
+      00017C 74 90            [12]  878 	mov	a,#0x90
+      00017E B5*16 75         [24]  879 	cjne	a,_BGMark,00106$
+                                    880 ;	adc.c:91: IAPAL 		= 0x0E;
+      000181 75 A6 0E         [24]  881 	mov	_IAPAL,#0x0e
+                                    882 ;	adc.c:92: IAPAH 		= 0x00;
+      000184 75 A7 00         [24]  883 	mov	_IAPAH,#0x00
+                                    884 ;	adc.c:93: set_IAPGO;
+      000187 A2 AF            [12]  885 	mov	c,_EA
+      000189 92*00            [24]  886 	mov	_BIT_TMP,c
+      00018B C2 AF            [12]  887 	clr	_EA
+      00018D 75 C7 AA         [24]  888 	mov	_TA,#0xaa
+      000190 75 C7 55         [24]  889 	mov	_TA,#0x55
+      000193 43 A4 01         [24]  890 	orl	_IAPTRG,#0x01
+      000196 A2*00            [12]  891 	mov	c,_BIT_TMP
+      000198 92 AF            [24]  892 	mov	_EA,c
+                                    893 ;	adc.c:94: BGHigh 		= IAPFD;
+      00019A AC AE            [24]  894 	mov	r4,_IAPFD
+      00019C 7D 00            [12]  895 	mov	r5,#0x00
+                                    896 ;	adc.c:96: IAPAL 		= 0x0F;
+      00019E 75 A6 0F         [24]  897 	mov	_IAPAL,#0x0f
+                                    898 ;	adc.c:97: IAPAH 		= 0x00;
+                                    899 ;	1-genFromRTrack replaced	mov	_IAPAH,#0x00
+      0001A1 8D A7            [24]  900 	mov	_IAPAH,r5
+                                    901 ;	adc.c:98: set_IAPGO;
+      0001A3 A2 AF            [12]  902 	mov	c,_EA
+      0001A5 92*00            [24]  903 	mov	_BIT_TMP,c
+      0001A7 C2 AF            [12]  904 	clr	_EA
+      0001A9 75 C7 AA         [24]  905 	mov	_TA,#0xaa
+      0001AC 75 C7 55         [24]  906 	mov	_TA,#0x55
+      0001AF 43 A4 01         [24]  907 	orl	_IAPTRG,#0x01
+      0001B2 A2*00            [12]  908 	mov	c,_BIT_TMP
+      0001B4 92 AF            [24]  909 	mov	_EA,c
+                                    910 ;	adc.c:99: BGLow 		= IAPFD;
+      0001B6 AE AE            [24]  911 	mov	r6,_IAPFD
+                                    912 ;	adc.c:101: BGLow 		= BGLow & 0x0F;
+      0001B8 53 06 0F         [24]  913 	anl	ar6,#0x0f
+      0001BB 7F 00            [12]  914 	mov	r7,#0x00
+                                    915 ;	adc.c:102: BGflash 	= (BGHigh << 4) + BGLow;
+      0001BD ED               [12]  916 	mov	a,r5
+      0001BE C4               [12]  917 	swap	a
+      0001BF 54 F0            [12]  918 	anl	a,#0xf0
+      0001C1 CC               [12]  919 	xch	a,r4
+      0001C2 C4               [12]  920 	swap	a
+      0001C3 CC               [12]  921 	xch	a,r4
+      0001C4 6C               [12]  922 	xrl	a,r4
+      0001C5 CC               [12]  923 	xch	a,r4
+      0001C6 54 F0            [12]  924 	anl	a,#0xf0
+      0001C8 CC               [12]  925 	xch	a,r4
+      0001C9 6C               [12]  926 	xrl	a,r4
+      0001CA FD               [12]  927 	mov	r5,a
+      0001CB EE               [12]  928 	mov	a,r6
+      0001CC 2C               [12]  929 	add	a,r4
+      0001CD F5*17            [12]  930 	mov	_BGflash,a
+      0001CF EF               [12]  931 	mov	a,r7
+      0001D0 3D               [12]  932 	addc	a,r5
+      0001D1 F5*18            [12]  933 	mov	(_BGflash + 1),a
+                                    934 ;	adc.c:103: BG_Voltage	= BGflash * 3/4;
+      0001D3 85*17*00         [24]  935 	mov	__mulint_PARM_2,_BGflash
+      0001D6 85*18*01         [24]  936 	mov	(__mulint_PARM_2 + 1),(_BGflash + 1)
+      0001D9 90 00 03         [24]  937 	mov	dptr,#0x0003
+      0001DC 12r00r00         [24]  938 	lcall	__mulint
+      0001DF AE 82            [24]  939 	mov	r6,dpl
+      0001E1 AF 83            [24]  940 	mov	r7,dph
+      0001E3 8E*14            [24]  941 	mov	_BG_Voltage,r6
+      0001E5 EF               [12]  942 	mov	a,r7
+      0001E6 C3               [12]  943 	clr	c
+      0001E7 13               [12]  944 	rrc	a
+      0001E8 C5*14            [12]  945 	xch	a,_BG_Voltage
+      0001EA 13               [12]  946 	rrc	a
+      0001EB C5*14            [12]  947 	xch	a,_BG_Voltage
+      0001ED C3               [12]  948 	clr	c
+      0001EE 13               [12]  949 	rrc	a
+      0001EF C5*14            [12]  950 	xch	a,_BG_Voltage
+      0001F1 13               [12]  951 	rrc	a
+      0001F2 C5*14            [12]  952 	xch	a,_BG_Voltage
+      0001F4 F5*15            [12]  953 	mov	(_BG_Voltage + 1),a
+      0001F6                        954 00106$:
+                                    955 ;	adc.c:106: clr_IAPEN;
+      0001F6 A2 AF            [12]  956 	mov	c,_EA
+      0001F8 92*00            [24]  957 	mov	_BIT_TMP,c
+      0001FA C2 AF            [12]  958 	clr	_EA
+      0001FC 75 C7 AA         [24]  959 	mov	_TA,#0xaa
+      0001FF 75 C7 55         [24]  960 	mov	_TA,#0x55
+      000202 53 9F FE         [24]  961 	anl	_CHPCON,#0xfe
+      000205 A2*00            [12]  962 	mov	c,_BIT_TMP
+      000207 92 AF            [24]  963 	mov	_EA,c
+      000209 22               [24]  964 	ret
+                                    965 ;------------------------------------------------------------
+                                    966 ;Allocation info for local variables in function 'ADCread'
+                                    967 ;------------------------------------------------------------
+                                    968 ;chan                      Allocated to registers r7 
+                                    969 ;res                       Allocated to registers 
+                                    970 ;------------------------------------------------------------
+                                    971 ;	adc.c:111: unsigned int ADCread( unsigned char chan )
+                                    972 ;	-----------------------------------------
+                                    973 ;	 function ADCread
+                                    974 ;	-----------------------------------------
+      00020A                        975 _ADCread:
+      00020A AF 82            [24]  976 	mov	r7,dpl
+                                    977 ;	adc.c:116: ADCCON0		= (ADCCON0 & 0xF0) | chan;
+      00020C 74 F0            [12]  978 	mov	a,#0xf0
+      00020E 55 E8            [12]  979 	anl	a,_ADCCON0
+      000210 4F               [12]  980 	orl	a,r7
+      000211 F5 E8            [12]  981 	mov	_ADCCON0,a
+                                    982 ;	adc.c:119: clr_ADCF;
+      000213 C2 EF            [12]  983 	clr	_ADCF
+                                    984 ;	adc.c:120: set_ADCS;
+      000215 D2 EE            [12]  985 	setb	_ADCS
+                                    986 ;	adc.c:123: while( ADCF == 0 );
+      000217                        987 00101$:
+      000217 30 EF FD         [24]  988 	jnb	_ADCF,00101$
+                                    989 ;	adc.c:125: res = (ADCRH << 4) + (ADCRL & 0x0F);
+      00021A AE C3            [24]  990 	mov	r6,_ADCRH
+      00021C E4               [12]  991 	clr	a
+      00021D CE               [12]  992 	xch	a,r6
+      00021E C4               [12]  993 	swap	a
+      00021F CE               [12]  994 	xch	a,r6
+      000220 6E               [12]  995 	xrl	a,r6
+      000221 CE               [12]  996 	xch	a,r6
+      000222 54 F0            [12]  997 	anl	a,#0xf0
+      000224 CE               [12]  998 	xch	a,r6
+      000225 6E               [12]  999 	xrl	a,r6
+      000226 FF               [12] 1000 	mov	r7,a
+      000227 74 0F            [12] 1001 	mov	a,#0x0f
+      000229 55 C2            [12] 1002 	anl	a,_ADCRL
+      00022B 7C 00            [12] 1003 	mov	r4,#0x00
+      00022D 2E               [12] 1004 	add	a,r6
+      00022E F5 82            [12] 1005 	mov	dpl,a
+      000230 EC               [12] 1006 	mov	a,r4
+      000231 3F               [12] 1007 	addc	a,r7
+      000232 F5 83            [12] 1008 	mov	dph,a
+                                   1009 ;	adc.c:126: return res;
+      000234 22               [24] 1010 	ret
+                                   1011 ;------------------------------------------------------------
+                                   1012 ;Allocation info for local variables in function 'ADCproc'
+                                   1013 ;------------------------------------------------------------
+                                   1014 ;	adc.c:131: void ADCproc( void )
+                                   1015 ;	-----------------------------------------
+                                   1016 ;	 function ADCproc
+                                   1017 ;	-----------------------------------------
+      000235                       1018 _ADCproc:
+                                   1019 ;	adc.c:134: if( ADCstate > 5 ) ADCstate = 0;
+      000235 E5*06            [12] 1020 	mov	a,_ADCstate
+      000237 24 FA            [12] 1021 	add	a,#0xff - 0x05
+      000239 50 03            [24] 1022 	jnc	00102$
+      00023B 75*06 00         [24] 1023 	mov	_ADCstate,#0x00
+      00023E                       1024 00102$:
+                                   1025 ;	adc.c:136: switch ( ADCstate )
+      00023E E5*06            [12] 1026 	mov	a,_ADCstate
+      000240 24 FA            [12] 1027 	add	a,#0xff - 0x05
+      000242 50 01            [24] 1028 	jnc	00129$
+      000244 22               [24] 1029 	ret
+      000245                       1030 00129$:
+      000245 E5*06            [12] 1031 	mov	a,_ADCstate
+      000247 75 F0 03         [24] 1032 	mov	b,#0x03
+      00024A A4               [48] 1033 	mul	ab
+      00024B 90r02r4F         [24] 1034 	mov	dptr,#00130$
+      00024E 73               [24] 1035 	jmp	@a+dptr
+      00024F                       1036 00130$:
+      00024F 02r02r61         [24] 1037 	ljmp	00103$
+      000252 02r02r6C         [24] 1038 	ljmp	00104$
+      000255 02r02rB4         [24] 1039 	ljmp	00107$
+      000258 02r03r0F         [24] 1040 	ljmp	00108$
+      00025B 02r03r1A         [24] 1041 	ljmp	00109$
+      00025E 02r03r62         [24] 1042 	ljmp	00112$
+                                   1043 ;	adc.c:138: case 0 : // Start
+      000261                       1044 00103$:
+                                   1045 ;	adc.c:139: ADCsmp	 	= 0;
+      000261 E4               [12] 1046 	clr	a
+      000262 F5*08            [12] 1047 	mov	_ADCsmp,a
+      000264 F5*09            [12] 1048 	mov	(_ADCsmp + 1),a
+                                   1049 ;	adc.c:140: ADCcc	 	= 0;
+                                   1050 ;	1-genFromRTrack replaced	mov	_ADCcc,#0x00
+      000266 F5*07            [12] 1051 	mov	_ADCcc,a
+                                   1052 ;	adc.c:141: ADCstate 	= 1;
+      000268 75*06 01         [24] 1053 	mov	_ADCstate,#0x01
+                                   1054 ;	adc.c:142: break;
+      00026B 22               [24] 1055 	ret
+                                   1056 ;	adc.c:144: case 1 : // Read 3 samples
+      00026C                       1057 00104$:
+                                   1058 ;	adc.c:147: CKDIV  	= 0x02;
+      00026C 75 95 02         [24] 1059 	mov	_CKDIV,#0x02
+                                   1060 ;	adc.c:149: v1 	= ADCread( 0x08 );
+      00026F 75 82 08         [24] 1061 	mov	dpl,#0x08
+      000272 12r02r0A         [24] 1062 	lcall	_ADCread
+      000275 85 82*00         [24] 1063 	mov	_v1,dpl
+      000278 85 83*01         [24] 1064 	mov	(_v1 + 1),dph
+                                   1065 ;	adc.c:150: v2 	= ADCread( 0x08 );
+      00027B 75 82 08         [24] 1066 	mov	dpl,#0x08
+      00027E 12r02r0A         [24] 1067 	lcall	_ADCread
+      000281 85 82*02         [24] 1068 	mov	_v2,dpl
+      000284 85 83*03         [24] 1069 	mov	(_v2 + 1),dph
+                                   1070 ;	adc.c:151: v3	= ADCread( 0x08 );
+      000287 75 82 08         [24] 1071 	mov	dpl,#0x08
+      00028A 12r02r0A         [24] 1072 	lcall	_ADCread
+      00028D 85 82*04         [24] 1073 	mov	_v3,dpl
+      000290 85 83*05         [24] 1074 	mov	(_v3 + 1),dph
+                                   1075 ;	adc.c:154: CKDIV 	= 0x00;
+      000293 75 95 00         [24] 1076 	mov	_CKDIV,#0x00
+                                   1077 ;	adc.c:156: ADCsmp	= ADCsmp + median();
+      000296 12r00r00         [24] 1078 	lcall	_median
+      000299 AE 82            [24] 1079 	mov	r6,dpl
+      00029B AF 83            [24] 1080 	mov	r7,dph
+      00029D EE               [12] 1081 	mov	a,r6
+      00029E 25*08            [12] 1082 	add	a,_ADCsmp
+      0002A0 F5*08            [12] 1083 	mov	_ADCsmp,a
+      0002A2 EF               [12] 1084 	mov	a,r7
+      0002A3 35*09            [12] 1085 	addc	a,(_ADCsmp + 1)
+      0002A5 F5*09            [12] 1086 	mov	(_ADCsmp + 1),a
+                                   1087 ;	adc.c:158: ADCcc++;
+      0002A7 05*07            [12] 1088 	inc	_ADCcc
+                                   1089 ;	adc.c:159: if ( ADCcc >= 16 )
+      0002A9 74 F0            [12] 1090 	mov	a,#0x100 - 0x10
+      0002AB 25*07            [12] 1091 	add	a,_ADCcc
+      0002AD 40 01            [24] 1092 	jc	00131$
+      0002AF 22               [24] 1093 	ret
+      0002B0                       1094 00131$:
+                                   1095 ;	adc.c:162: ADCstate  = 2;
+      0002B0 75*06 02         [24] 1096 	mov	_ADCstate,#0x02
+                                   1097 ;	adc.c:164: break;
+      0002B3 22               [24] 1098 	ret
+                                   1099 ;	adc.c:166: case 2 : // Filtering
+      0002B4                       1100 00107$:
+                                   1101 ;	adc.c:168: ADCbg 		= ADCsmp / 16;
+      0002B4 85*08*0A         [24] 1102 	mov	_ADCbg,_ADCsmp
+      0002B7 E5*09            [12] 1103 	mov	a,(_ADCsmp + 1)
+      0002B9 C4               [12] 1104 	swap	a
+      0002BA C5*0A            [12] 1105 	xch	a,_ADCbg
+      0002BC C4               [12] 1106 	swap	a
+      0002BD 54 0F            [12] 1107 	anl	a,#0x0f
+      0002BF 65*0A            [12] 1108 	xrl	a,_ADCbg
+      0002C1 C5*0A            [12] 1109 	xch	a,_ADCbg
+      0002C3 54 0F            [12] 1110 	anl	a,#0x0f
+      0002C5 C5*0A            [12] 1111 	xch	a,_ADCbg
+      0002C7 65*0A            [12] 1112 	xrl	a,_ADCbg
+      0002C9 C5*0A            [12] 1113 	xch	a,_ADCbg
+      0002CB F5*0B            [12] 1114 	mov	(_ADCbg + 1),a
+                                   1115 ;	adc.c:169: ADCvdd	 	= 0x1000L * BG_Voltage / ADCbg;
+      0002CD AC*14            [24] 1116 	mov	r4,_BG_Voltage
+      0002CF AD*15            [24] 1117 	mov	r5,(_BG_Voltage + 1)
+      0002D1 E4               [12] 1118 	clr	a
+      0002D2 FE               [12] 1119 	mov	r6,a
+      0002D3 ED               [12] 1120 	mov	a,r5
+      0002D4 CE               [12] 1121 	xch	a,r6
+      0002D5 C4               [12] 1122 	swap	a
+      0002D6 54 F0            [12] 1123 	anl	a,#0xf0
+      0002D8 CE               [12] 1124 	xch	a,r6
+      0002D9 C4               [12] 1125 	swap	a
+      0002DA CE               [12] 1126 	xch	a,r6
+      0002DB 6E               [12] 1127 	xrl	a,r6
+      0002DC CE               [12] 1128 	xch	a,r6
+      0002DD 54 F0            [12] 1129 	anl	a,#0xf0
+      0002DF CE               [12] 1130 	xch	a,r6
+      0002E0 6E               [12] 1131 	xrl	a,r6
+      0002E1 FF               [12] 1132 	mov	r7,a
+      0002E2 EC               [12] 1133 	mov	a,r4
+      0002E3 C4               [12] 1134 	swap	a
+      0002E4 54 F0            [12] 1135 	anl	a,#0xf0
+      0002E6 FD               [12] 1136 	mov	r5,a
+      0002E7 EC               [12] 1137 	mov	a,r4
+      0002E8 C4               [12] 1138 	swap	a
+      0002E9 54 0F            [12] 1139 	anl	a,#0x0f
+      0002EB 4E               [12] 1140 	orl	a,r6
+      0002EC FE               [12] 1141 	mov	r6,a
+      0002ED 7C 00            [12] 1142 	mov	r4,#0x00
+      0002EF 85*0A*00         [24] 1143 	mov	__divslong_PARM_2,_ADCbg
+      0002F2 85*0B*01         [24] 1144 	mov	(__divslong_PARM_2 + 1),(_ADCbg + 1)
+                                   1145 ;	1-genFromRTrack replaced	mov	(__divslong_PARM_2 + 2),#0x00
+      0002F5 8C*02            [24] 1146 	mov	(__divslong_PARM_2 + 2),r4
+                                   1147 ;	1-genFromRTrack replaced	mov	(__divslong_PARM_2 + 3),#0x00
+      0002F7 8C*03            [24] 1148 	mov	(__divslong_PARM_2 + 3),r4
+      0002F9 8C 82            [24] 1149 	mov	dpl,r4
+      0002FB 8D 83            [24] 1150 	mov	dph,r5
+      0002FD 8E F0            [24] 1151 	mov	b,r6
+      0002FF EF               [12] 1152 	mov	a,r7
+      000300 12r00r00         [24] 1153 	lcall	__divslong
+      000303 AC 82            [24] 1154 	mov	r4,dpl
+      000305 AD 83            [24] 1155 	mov	r5,dph
+      000307 8C*12            [24] 1156 	mov	_ADCvdd,r4
+      000309 8D*13            [24] 1157 	mov	(_ADCvdd + 1),r5
+                                   1158 ;	adc.c:172: ADCstate = 3;
+      00030B 75*06 03         [24] 1159 	mov	_ADCstate,#0x03
+                                   1160 ;	adc.c:173: break;
+      00030E 22               [24] 1161 	ret
+                                   1162 ;	adc.c:175: case 3 : // Start
+      00030F                       1163 00108$:
+                                   1164 ;	adc.c:177: ADCsmp	 	= 0;
+      00030F E4               [12] 1165 	clr	a
+      000310 F5*08            [12] 1166 	mov	_ADCsmp,a
+      000312 F5*09            [12] 1167 	mov	(_ADCsmp + 1),a
+                                   1168 ;	adc.c:178: ADCcc	 	= 0;
+                                   1169 ;	1-genFromRTrack replaced	mov	_ADCcc,#0x00
+      000314 F5*07            [12] 1170 	mov	_ADCcc,a
+                                   1171 ;	adc.c:179: ADCstate 	= 4;
+      000316 75*06 04         [24] 1172 	mov	_ADCstate,#0x04
+                                   1173 ;	adc.c:180: break;
+      000319 22               [24] 1174 	ret
+                                   1175 ;	adc.c:182: case 4 : // Read 3 samples
+      00031A                       1176 00109$:
+                                   1177 ;	adc.c:184: CKDIV  	= 0x02;
+      00031A 75 95 02         [24] 1178 	mov	_CKDIV,#0x02
+                                   1179 ;	adc.c:186: v1 = ADCread( 0x06 );
+      00031D 75 82 06         [24] 1180 	mov	dpl,#0x06
+      000320 12r02r0A         [24] 1181 	lcall	_ADCread
+      000323 85 82*00         [24] 1182 	mov	_v1,dpl
+      000326 85 83*01         [24] 1183 	mov	(_v1 + 1),dph
+                                   1184 ;	adc.c:187: v2 = ADCread( 0x06 );
+      000329 75 82 06         [24] 1185 	mov	dpl,#0x06
+      00032C 12r02r0A         [24] 1186 	lcall	_ADCread
+      00032F 85 82*02         [24] 1187 	mov	_v2,dpl
+      000332 85 83*03         [24] 1188 	mov	(_v2 + 1),dph
+                                   1189 ;	adc.c:188: v3 = ADCread( 0x06 );
+      000335 75 82 06         [24] 1190 	mov	dpl,#0x06
+      000338 12r02r0A         [24] 1191 	lcall	_ADCread
+      00033B 85 82*04         [24] 1192 	mov	_v3,dpl
+      00033E 85 83*05         [24] 1193 	mov	(_v3 + 1),dph
+                                   1194 ;	adc.c:191: CKDIV 	= 0x00;
+      000341 75 95 00         [24] 1195 	mov	_CKDIV,#0x00
+                                   1196 ;	adc.c:193: ADCsmp   = ADCsmp + median();
+      000344 12r00r00         [24] 1197 	lcall	_median
+      000347 AE 82            [24] 1198 	mov	r6,dpl
+      000349 AF 83            [24] 1199 	mov	r7,dph
+      00034B EE               [12] 1200 	mov	a,r6
+      00034C 25*08            [12] 1201 	add	a,_ADCsmp
+      00034E F5*08            [12] 1202 	mov	_ADCsmp,a
+      000350 EF               [12] 1203 	mov	a,r7
+      000351 35*09            [12] 1204 	addc	a,(_ADCsmp + 1)
+      000353 F5*09            [12] 1205 	mov	(_ADCsmp + 1),a
+                                   1206 ;	adc.c:195: ADCcc++;
+      000355 05*07            [12] 1207 	inc	_ADCcc
+                                   1208 ;	adc.c:196: if ( ADCcc >= 16 )
+      000357 74 F0            [12] 1209 	mov	a,#0x100 - 0x10
+      000359 25*07            [12] 1210 	add	a,_ADCcc
+      00035B 40 01            [24] 1211 	jc	00132$
+      00035D 22               [24] 1212 	ret
+      00035E                       1213 00132$:
+                                   1214 ;	adc.c:199: ADCstate  = 5;
+      00035E 75*06 05         [24] 1215 	mov	_ADCstate,#0x05
+                                   1216 ;	adc.c:201: break;
+      000361 22               [24] 1217 	ret
+                                   1218 ;	adc.c:203: case 5 : // Filtering
+      000362                       1219 00112$:
+                                   1220 ;	adc.c:205: ADCch6 = ADCsmp / 16;
+      000362 85*08*0E         [24] 1221 	mov	_ADCch6,_ADCsmp
+      000365 E5*09            [12] 1222 	mov	a,(_ADCsmp + 1)
+      000367 C4               [12] 1223 	swap	a
+      000368 C5*0E            [12] 1224 	xch	a,_ADCch6
+      00036A C4               [12] 1225 	swap	a
+      00036B 54 0F            [12] 1226 	anl	a,#0x0f
+      00036D 65*0E            [12] 1227 	xrl	a,_ADCch6
+      00036F C5*0E            [12] 1228 	xch	a,_ADCch6
+      000371 54 0F            [12] 1229 	anl	a,#0x0f
+      000373 C5*0E            [12] 1230 	xch	a,_ADCch6
+      000375 65*0E            [12] 1231 	xrl	a,_ADCch6
+      000377 C5*0E            [12] 1232 	xch	a,_ADCch6
+      000379 F5*0F            [12] 1233 	mov	(_ADCch6 + 1),a
+                                   1234 ;	adc.c:208: ADCv6  = 324L * (ADCch6 + 6) / 1000 * ADCvdd / 0x1000; 
+      00037B 74 06            [12] 1235 	mov	a,#0x06
+      00037D 25*0E            [12] 1236 	add	a,_ADCch6
+      00037F FE               [12] 1237 	mov	r6,a
+      000380 E4               [12] 1238 	clr	a
+      000381 35*0F            [12] 1239 	addc	a,(_ADCch6 + 1)
+      000383 FF               [12] 1240 	mov	r7,a
+      000384 8E*00            [24] 1241 	mov	__mullong_PARM_2,r6
+      000386 8F*01            [24] 1242 	mov	(__mullong_PARM_2 + 1),r7
+      000388 75*02 00         [24] 1243 	mov	(__mullong_PARM_2 + 2),#0x00
+      00038B 75*03 00         [24] 1244 	mov	(__mullong_PARM_2 + 3),#0x00
+      00038E 90 01 44         [24] 1245 	mov	dptr,#0x0144
+      000391 E4               [12] 1246 	clr	a
+      000392 F5 F0            [12] 1247 	mov	b,a
+      000394 12r00r00         [24] 1248 	lcall	__mullong
+      000397 AC 82            [24] 1249 	mov	r4,dpl
+      000399 AD 83            [24] 1250 	mov	r5,dph
+      00039B AE F0            [24] 1251 	mov	r6,b
+      00039D FF               [12] 1252 	mov	r7,a
+      00039E 75*00 E8         [24] 1253 	mov	__divslong_PARM_2,#0xe8
+      0003A1 75*01 03         [24] 1254 	mov	(__divslong_PARM_2 + 1),#0x03
+      0003A4 E4               [12] 1255 	clr	a
+      0003A5 F5*02            [12] 1256 	mov	(__divslong_PARM_2 + 2),a
+      0003A7 F5*03            [12] 1257 	mov	(__divslong_PARM_2 + 3),a
+      0003A9 8C 82            [24] 1258 	mov	dpl,r4
+      0003AB 8D 83            [24] 1259 	mov	dph,r5
+      0003AD 8E F0            [24] 1260 	mov	b,r6
+      0003AF EF               [12] 1261 	mov	a,r7
+      0003B0 12r00r00         [24] 1262 	lcall	__divslong
+      0003B3 85*12*00         [24] 1263 	mov	__mullong_PARM_2,_ADCvdd
+      0003B6 85*13*01         [24] 1264 	mov	(__mullong_PARM_2 + 1),(_ADCvdd + 1)
+      0003B9 75*02 00         [24] 1265 	mov	(__mullong_PARM_2 + 2),#0x00
+      0003BC 75*03 00         [24] 1266 	mov	(__mullong_PARM_2 + 3),#0x00
+      0003BF 12r00r00         [24] 1267 	lcall	__mullong
+      0003C2 AC 82            [24] 1268 	mov	r4,dpl
+      0003C4 AD 83            [24] 1269 	mov	r5,dph
+      0003C6 AE F0            [24] 1270 	mov	r6,b
+      0003C8 FF               [12] 1271 	mov	r7,a
+      0003C9 E4               [12] 1272 	clr	a
+      0003CA F5*00            [12] 1273 	mov	__divslong_PARM_2,a
+      0003CC 75*01 10         [24] 1274 	mov	(__divslong_PARM_2 + 1),#0x10
+      0003CF F5*02            [12] 1275 	mov	(__divslong_PARM_2 + 2),a
+      0003D1 F5*03            [12] 1276 	mov	(__divslong_PARM_2 + 3),a
+      0003D3 8C 82            [24] 1277 	mov	dpl,r4
+      0003D5 8D 83            [24] 1278 	mov	dph,r5
+      0003D7 8E F0            [24] 1279 	mov	b,r6
+      0003D9 EF               [12] 1280 	mov	a,r7
+      0003DA 12r00r00         [24] 1281 	lcall	__divslong
+      0003DD AC 82            [24] 1282 	mov	r4,dpl
+      0003DF AD 83            [24] 1283 	mov	r5,dph
+      0003E1 8C*10            [24] 1284 	mov	_ADCv6,r4
+      0003E3 8D*11            [24] 1285 	mov	(_ADCv6 + 1),r5
+                                   1286 ;	adc.c:214: ADCstate = 0;
+      0003E5 75*06 00         [24] 1287 	mov	_ADCstate,#0x00
+                                   1288 ;	adc.c:216: }
+      0003E8 22               [24] 1289 	ret
+                                   1290 ;------------------------------------------------------------
+                                   1291 ;Allocation info for local variables in function 'ADCinit'
+                                   1292 ;------------------------------------------------------------
+                                   1293 ;	adc.c:221: void	ADCinit( void )
+                                   1294 ;	-----------------------------------------
+                                   1295 ;	 function ADCinit
+                                   1296 ;	-----------------------------------------
+      0003E9                       1297 _ADCinit:
+                                   1298 ;	adc.c:224: ADCCON1		|= SET_BIT0;
+      0003E9 43 E1 01         [24] 1299 	orl	_ADCCON1,#0x01
+                                   1300 ;	adc.c:225: ADCstate 	 = 0;
+      0003EC 75*06 00         [24] 1301 	mov	_ADCstate,#0x00
+      0003EF 22               [24] 1302 	ret
+                                   1303 	.area CSEG    (CODE)
+                                   1304 	.area CONST   (CODE)
+                                   1305 	.area XINIT   (CODE)
+                                   1306 	.area CABS    (ABS,CODE)
